@@ -1,0 +1,13 @@
+export const BANNERS = 'Banners';
+export const COUPONS = 'Cupones';
+export const IMAGES = 'Imágenes';
+export const ORDERS = 'Órdenes';
+export const PAGES = 'Páginas';
+export const STORES = 'Tiendas';
+export const USERS = 'Usuarios';
+export const ROLES = 'Roles';
+export const PRODUCTS = 'Productos';
+export const CATEGORIES = 'Categorías';
+export const CATALOGS = 'Catálogos';
+export const RATINGS = 'Ratings';
+export const ORDERHISTORY = 'OrderHistory';
