@@ -1,27 +1,5 @@
 import { useEffect, useState } from 'react'
-import { theme } from 'twin.macro'
-
-const twBreakpoint = theme<{
-    xs: string
-    sm: string
-    md: string
-    lg: string
-    xl: string
-    '2xl': string
-}>`screens`
-
-const breakpointInt = (str = '') => {
-    return parseInt(str.replace('px', ''))
-}
-
-const breakpoint = {
-    '2xl': breakpointInt(twBreakpoint['2xl']), // 1536
-    xl: breakpointInt(twBreakpoint.xl), // 1280
-    lg: breakpointInt(twBreakpoint.lg), // 1024
-    md: breakpointInt(twBreakpoint.md), // 768
-    sm: breakpointInt(twBreakpoint.sm), // 640
-    xs: breakpointInt(twBreakpoint.xs), // 576
-}
+import { BREAKPOINTS as breakpoint } from '@/components/ui/utils/constants'
 
 const useResponsive = () => {
     const getAllSizes = (comparator = 'smaller') => {

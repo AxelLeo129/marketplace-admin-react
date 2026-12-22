@@ -35,5 +35,5 @@
 }
 
 .timeline-connect {
-  @apply h-full w-[2px] bg-gray-200 dark:bg-gray-600 flex-grow;
+  @apply h-full w-[2px] bg-gray-200 dark:bg-gray-600 grow;
 }

@@ -6,7 +6,6 @@ export type AppConfig = {
     resetPasswordEntryPath: string
     tourPath: string
     locale: string
-    enableMock: boolean,
 }
 
 const appConfig: AppConfig = {
@@ -17,7 +16,6 @@ const appConfig: AppConfig = {
     resetPasswordEntryPath: '/reset-password',
     tourPath: '/',
     locale: 'en',
-    enableMock: false,
 }
 
 export default appConfig

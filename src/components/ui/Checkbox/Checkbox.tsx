@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import { forwardRef, useContext, useCallback, useState } from 'react'
 import classNames from 'classnames'
 import CheckboxGroupContext from './context'
@@ -11,7 +12,7 @@ export interface CheckboxProps extends CommonProps {
     color?: string
     defaultChecked?: boolean
     disabled?: boolean
-    labelRef?: string
+    labelRef?: Ref<HTMLLabelElement>
     name?: string
     onChange?: (values: boolean, e: ChangeEvent<HTMLInputElement>) => void
     readOnly?: boolean

@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import {
     useContext,
     useCallback,
@@ -34,7 +35,7 @@ export interface DropdownItemProps extends CommonProps {
     asElement?: ElementType
     active?: boolean
     disabled?: boolean
-    submenu?: ReactElement
+    submenu?: ReactElement<{ ref?: Ref<HTMLElement>; hidden?: boolean }>
     eventKey?: string
     onClick?: () => void
     onSelect?: (eventKey: string, e: SyntheticEvent) => void
@@ -66,7 +67,7 @@ const DropdownItem = forwardRef<HTMLElement, DropdownItemProps>(
             ref
         ) as RefObject<HTMLElement>
         const menuitemId = useUniqueId('menu-item-')
-        const submenuRef = useRef(null)
+        const submenuRef = useRef<HTMLElement>(null)
 
         const dropdown = useContext(DropdownContext)
         const menu = useContext(MenuContext)

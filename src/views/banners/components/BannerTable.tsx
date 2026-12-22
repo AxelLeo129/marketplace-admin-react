@@ -132,7 +132,7 @@ const BannerTable = () => {
             {
                 header: 'Imagen',
                 accessorKey: 'thumbnail_url',
-                cell: ({ row }) => <img src={row.original.thumbnail_url} alt={row.original.name} className="w-12 h-12 object-cover rounded" />,
+                cell: ({ row }) => <img src={row.original.thumbnail_url} alt={row.original.name} className="w-12 h-12 object-cover rounded-sm" />,
             },
             {
                 header: 'Nombre',

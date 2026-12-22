@@ -179,7 +179,7 @@ const ProductsList = ({ catalogId, storeId, initialProducts, onProductsChange }:
                     <div className="text-sm text-gray-500 dark:text-gray-400">
                         {formatPrice(product.price)}
                         {product.category && (
-                            <span className="ml-2 px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded">
+                            <span className="ml-2 px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-sm">
                                 {product.category}
                             </span>
                         )}
@@ -191,7 +191,7 @@ const ProductsList = ({ catalogId, storeId, initialProducts, onProductsChange }:
 
     return (
         <div className="space-y-6">
-            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xs border border-gray-200 dark:border-gray-700">
                 <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">
                     Agregar Productos
                 </h3>
@@ -233,7 +233,7 @@ const ProductsList = ({ catalogId, storeId, initialProducts, onProductsChange }:
                 </div>
             </div>
 
-            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-sm border border-gray-200 dark:border-gray-700">
+            <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-xs border border-gray-200 dark:border-gray-700">
                 <h3 className="text-lg font-semibold mb-4 text-gray-900 dark:text-gray-100">
                     Productos en el Catálogo ({products.length})
                 </h3>
@@ -265,7 +265,7 @@ const ProductsList = ({ catalogId, storeId, initialProducts, onProductsChange }:
                                             {formatPrice(product.price)}
                                         </p>
                                         {product.category && (
-                                            <span className="inline-block mt-1 px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded">
+                                            <span className="inline-block mt-1 px-2 py-1 text-xs bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-sm">
                                                 {product.category}
                                             </span>
                                         )}

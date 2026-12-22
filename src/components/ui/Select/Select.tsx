@@ -1,9 +1,10 @@
+import type { JSX } from 'react'
 import { forwardRef, Ref } from 'react'
 import classNames from 'classnames'
 import ReactSelect from 'react-select'
 import CreatableSelect from 'react-select/creatable'
 import AsyncSelect from 'react-select/async'
-import tw, { theme } from 'twin.macro'
+import twColors from 'tailwindcss/colors'
 import isEmpty from 'lodash/isEmpty'
 import get from 'lodash/get'
 import { useConfig } from '../ConfigProvider'
@@ -139,8 +140,10 @@ function _Select<
 
     const selectSize = size || inputGroupSize || formControlSize || controlSize
 
-    const twColor: Record<string, string> = theme`colors`
-    const twHeight = theme`height`
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const twColor = twColors as Record<string, any>
+    // Altura de Tailwind: cada unidad equivale a 0.25rem (h-11 = 2.75rem)
+    const controlHeight = `${CONTROL_SIZES[selectSize] * 0.25}rem`
 
     let isInvalid = false
 
@@ -178,14 +181,14 @@ function _Select<
                 control: (provided, state) => {
                     return {
                         ...provided,
-                        height: twHeight[CONTROL_SIZES[selectSize]],
-                        minHeight: twHeight[CONTROL_SIZES[selectSize]],
+                        height: controlHeight,
+                        minHeight: controlHeight,
                         '&:hover': {
                             boxShadow: getBoxShadow(state),
                             cursor: 'pointer',
                         },
                         boxShadow: getBoxShadow(state),
-                        borderRadius: tw`rounded-md`.borderRadius,
+                        borderRadius: '0.375rem', // rounded-md
                         ...(isInvalid
                             ? { borderColor: twColor.red['500'] }
                             : {}),

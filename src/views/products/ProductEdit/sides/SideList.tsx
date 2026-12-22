@@ -120,7 +120,7 @@ const SidesList = ({ initialSides, onAfterSave }: any) => {
                                     {row.map(({ side, index }: any) => (
                                         <div
                                             key={side._id || index}
-                                            className="rounded-lg border bg-white shadow-sm overflow-hidden"
+                                            className="rounded-lg border bg-white shadow-xs overflow-hidden"
                                         >
                                             {/* Header */}
                                             <div className="flex justify-between items-center p-3 border-b bg-gray-50">
@@ -206,7 +206,7 @@ const SidesList = ({ initialSides, onAfterSave }: any) => {
 
                                 {/* Panel de opciones para la fila (si alguna card tiene showOptions) */}
                                 {row.some(({ side }: any) => side.showOptions) && (
-                                    <div className="bg-gray-50 p-4 rounded-lg border shadow-sm">
+                                    <div className="bg-gray-50 p-4 rounded-lg border shadow-xs">
                                         {row.map(({ side, index }: any) => (
                                             side.showOptions && (
                                                 <div key={`options-${side._id || index}`} className="mb-6 last:mb-0">

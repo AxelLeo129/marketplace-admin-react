@@ -1,0 +1,14 @@
+/* Barra de scroll delgada para el componente ScrollBar */
+.scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.2) transparent;
+}
+
+/* autoHide: la barra solo se ve al pasar el cursor */
+.scrollbar-auto-hide {
+  scrollbar-color: transparent transparent;
+
+  &:hover {
+    scrollbar-color: rgb(0 0 0 / 0.2) transparent;
+  }
+}

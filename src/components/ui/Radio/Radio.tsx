@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import {
     forwardRef,
     useState,
@@ -19,7 +20,7 @@ export interface RadioProps
     color?: string
     defaultChecked?: boolean
     disabled?: boolean
-    labelRef?: string
+    labelRef?: Ref<HTMLLabelElement>
     name?: string
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     onChange?: (value: any, e: MouseEvent) => void

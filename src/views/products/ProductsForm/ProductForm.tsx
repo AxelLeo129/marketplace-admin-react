@@ -18,7 +18,7 @@ type FormikRef = FormikProps<any>
 type InitialData = {
     name?: string
     image?: string
-    thumbnail: string;
+    thumbnail?: string;
     category_id?: string;
 }
 

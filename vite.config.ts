@@ -1,28 +1,17 @@
-import { defineConfig } from "vite";
-import react from "@vitejs/plugin-react";
-import path from "path";
-import dynamicImport from 'vite-plugin-dynamic-import'
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+import path from 'path'
 
-// https://vitejs.dev/config/
+// https://vite.dev/config/
 export default defineConfig({
-  plugins: [react({
-    babel: {
-      plugins: [
-        'babel-plugin-macros'
-      ]
-    }
-  }),
-  dynamicImport()],
-  assetsInclude: ['**/*.md'],
-  resolve: {
-    alias: {
-      '@': path.join(__dirname, 'src'),
+    plugins: [react()],
+    assetsInclude: ['**/*.md'],
+    resolve: {
+        alias: {
+            '@': path.join(import.meta.dirname, 'src'),
+        },
     },
-  },
-  build: {
-    outDir: 'build'
-  },
-  define: {
-    __API_URL__: process.env.VITE_API_URL
-  }
-});
+    build: {
+        outDir: 'build',
+    },
+})

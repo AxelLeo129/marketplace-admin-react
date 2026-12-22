@@ -1,3 +1,4 @@
+import type { Ref } from 'react'
 import { forwardRef, useState, useEffect } from 'react'
 import classNames from 'classnames'
 import { Spinner } from '../Spinner'
@@ -12,7 +13,7 @@ export interface SwitcherProps extends CommonProps {
     defaultChecked?: boolean
     disabled?: boolean
     isLoading?: boolean
-    labelRef?: string
+    labelRef?: Ref<HTMLLabelElement>
     name?: string
     onChange?: (checked: boolean, e: ChangeEvent<HTMLInputElement>) => void
     readOnly?: boolean

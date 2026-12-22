@@ -121,12 +121,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
         const btn = {
             bgColor: active
                 ? `bg-${buttonColor}-200 dark:bg-${buttonColor}-50`
-                : `bg-${buttonColor}-50 dark:bg-${buttonColor}-500 dark:bg-opacity-20`,
+                : `bg-${buttonColor}-50 dark:bg-${buttonColor}-500/20`,
             textColor: `text-${buttonColor}-${buttonColorLevel} dark:text-${buttonColor}-50`,
             hoverColor: active
                 ? ''
-                : `hover:bg-${buttonColor}-100 dark:hover:bg-${buttonColor}-500 dark:hover:bg-opacity-30`,
-            activeColor: `active:bg-${buttonColor}-200 dark:active:bg-${buttonColor}-500 dark:active:bg-opacity-40`,
+                : `hover:bg-${buttonColor}-100 dark:hover:bg-${buttonColor}-500/30`,
+            activeColor: `active:bg-${buttonColor}-200 dark:active:bg-${buttonColor}-500/40`,
         }
         return getBtnColor(btn)
     }

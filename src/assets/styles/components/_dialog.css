@@ -3,25 +3,25 @@
   @apply mx-auto;
 }
 
-@screen sm {
+@media (min-width: 640px) {
   .dialog {
     @apply max-w-xl;
   }
 }
 
-@screen md {
+@media (min-width: 768px) {
   .dialog {
     @apply max-w-2xl;
   }
 }
 
-@screen lg {
+@media (min-width: 1024px) {
   .dialog {
     @apply max-w-4xl;
   }
 }
 
-@screen xl {
+@media (min-width: 1280px) {
   .dialog {
     @apply max-w-6xl;
   }
@@ -33,7 +33,7 @@
 
 .dialog-overlay {
   transition: all 0.15s ease-in-out;
-  @apply bg-opacity-60 inset-0 fixed z-30 bg-black dark:bg-opacity-80;
+  @apply bg-black/60 inset-0 fixed z-30 dark:bg-black/80;
 }
 
 .dialog-overlay-after-open {

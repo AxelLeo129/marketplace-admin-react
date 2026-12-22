@@ -270,7 +270,7 @@ const OrderHistory = () => {
                             {orders.map((order) => (
                                 <div
                                     key={order._id}
-                                    className="bg-white border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer"
+                                    className="bg-white border border-gray-200 rounded-lg p-4 shadow-xs hover:shadow-md transition-shadow cursor-pointer"
                                     onClick={() => handleOrderClick(order)}
                                 >
                                     <div className="flex justify-between items-start mb-3">
@@ -309,7 +309,7 @@ const OrderHistory = () => {
                                         )}
 
                                         {order.status === 'rejected' && order.rejection_reason && (
-                                            <div className="bg-red-50 p-2 rounded">
+                                            <div className="bg-red-50 p-2 rounded-sm">
                                                 <span className="text-sm font-medium text-red-700">Razón: </span>
                                                 <span className="text-sm text-red-600">{order.rejection_reason}</span>
                                             </div>

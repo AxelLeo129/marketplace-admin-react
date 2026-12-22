@@ -134,7 +134,7 @@ const SideTable = () => {
             // {
             //     header: 'Imagen',
             //     accessorKey: 'thumbnail',
-            //     cell: ({ row }) => <img src={row.original.thumbnail} alt={row.original.name} className="w-12 h-12 object-cover rounded" />,
+            //     cell: ({ row }) => <img src={row.original.thumbnail} alt={row.original.name} className="w-12 h-12 object-cover rounded-sm" />,
             // },
             {
                 header: 'Nombre',

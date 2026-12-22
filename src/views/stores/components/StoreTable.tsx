@@ -128,7 +128,7 @@ const StoreTable = () => {
             {
                 header: 'Imagen',
                 accessorKey: 'image_url',
-                cell: ({ row }) => <img src={row.original.image_url} alt={row.original.name} className="w-12 h-12 object-cover rounded" />,
+                cell: ({ row }) => <img src={row.original.image_url} alt={row.original.name} className="w-12 h-12 object-cover rounded-sm" />,
             },
             {
                 header: 'Nombre',

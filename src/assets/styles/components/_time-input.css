@@ -1,5 +1,5 @@
 .time-input-field {
-  @apply ring-0 w-6 text-center outline-none bg-transparent;
+  @apply ring-0 w-6 text-center outline-hidden bg-transparent;
 }
 
 .time-input-wrapper {

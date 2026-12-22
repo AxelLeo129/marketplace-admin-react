@@ -14,22 +14,44 @@ import Checkbox from '@/components/ui/Checkbox'
 import TableRowSkeleton from './loaders/TableRowSkeleton'
 import Loading from './Loading'
 import {
-    useReactTable,
-    getCoreRowModel,
-    getFilteredRowModel,
-    getPaginationRowModel,
-    getSortedRowModel,
+    useTable,
+    tableFeatures,
+    rowSortingFeature,
+    rowSelectionFeature,
+    columnVisibilityFeature,
     flexRender,
-    ColumnDef,
-    ColumnSort,
-    Row,
-    CellContext,
+} from '@tanstack/react-table'
+import type {
+    ColumnDef as TanstackColumnDef,
+    Row as TanstackRow,
+    CellContext as TanstackCellContext,
+    SortingState,
 } from '@tanstack/react-table'
 import type { SkeletonProps } from '@/components/ui/Skeleton'
 import type { ForwardedRef, ChangeEvent } from 'react'
 import type { CheckboxProps } from '@/components/ui/Checkbox'
 
 export type OnSortParam = { order: 'asc' | 'desc' | ''; key: string | number }
+
+/**
+ * Funcionalidades de TanStack Table v9 que usa la tabla.
+ * La paginación y el ordenamiento se hacen en el backend (modo manual),
+ * por eso no se registran row models de ordenamiento ni de paginación.
+ */
+const features = tableFeatures({
+    rowSortingFeature,
+    rowSelectionFeature,
+    columnVisibilityFeature,
+})
+
+type Features = typeof features
+
+/** Tipos de TanStack con las funcionalidades de esta tabla ya aplicadas */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type ColumnDef<T, TValue = any> = TanstackColumnDef<Features, T & object, TValue>
+export type Row<T> = TanstackRow<Features, T & object>
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export type CellContext<T, TValue = any> = TanstackCellContext<Features, T & object, TValue>
 
 type DataTableProps<T> = {
     columns: ColumnDef<T>[]
@@ -129,7 +151,7 @@ function _DataTable<T>(
 
     const { pageSize, pageIndex, total } = pagingData
 
-    const [sorting, setSorting] = useState<ColumnSort[] | null>(null)
+    const [sorting, setSorting] = useState<SortingState | null>(null)
 
     const pageSizeOption = useMemo(
         () =>
@@ -219,21 +241,18 @@ function _DataTable<T>(
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [columnsProp, selectable])
 
-    const table = useReactTable({
-        data,
-        // eslint-disable-next-line  @typescript-eslint/no-explicit-any
-        columns: finalColumns as ColumnDef<unknown | object | any[], any>[],
-        getCoreRowModel: getCoreRowModel(),
-        getFilteredRowModel: getFilteredRowModel(),
-        getPaginationRowModel: getPaginationRowModel(),
-        getSortedRowModel: getSortedRowModel(),
-        manualPagination: true,
+    const table = useTable({
+        features,
+        data: data as Array<T & object>,
+        columns: finalColumns,
         manualSorting: true,
-        onSortingChange: (sorter) => {
-            setSorting(sorter as ColumnSort[])
+        onSortingChange: (updater) => {
+            setSorting((prev) =>
+                typeof updater === 'function' ? updater(prev ?? []) : updater
+            )
         },
         state: {
-            sorting: sorting as ColumnSort[],
+            sorting: sorting ?? [],
         },
     })
 
@@ -292,8 +311,7 @@ function _DataTable<T>(
                 </THead>
                 {loading && data.length === 0 ? (
                     <TableRowSkeleton
-                        // eslint-disable-next-line  @typescript-eslint/no-explicit-any
-                        columns={(finalColumns as Array<T>).length}
+                        columns={finalColumns.length}
                         rows={pagingData.pageSize}
                         avatarInColumns={skeletonAvatarColumns}
                         avatarProps={skeletonAvatarProps}
@@ -356,5 +374,4 @@ const DataTable = forwardRef(_DataTable) as <T>(
     }
 ) => ReturnType<typeof _DataTable>
 
-export type { ColumnDef, Row, CellContext }
 export default DataTable

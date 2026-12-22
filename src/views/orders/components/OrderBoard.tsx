@@ -330,7 +330,7 @@ const OrderBoard = ({ onOrderClick }: OrderBoardProps) => {
                                                 id={order.id}
                                                 data={{ status }}
                                             >
-                                                <div className="bg-white rounded-lg shadow p-4 border border-gray-200 mb-3 cursor-pointer" onClick={() => onOrderClick(order)}>
+                                                <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200 mb-3 cursor-pointer" onClick={() => onOrderClick(order)}>
                                                     <button
                                                         data-no-drag="true"
                                                         onClick={(e) => {
@@ -408,7 +408,7 @@ const OrderBoard = ({ onOrderClick }: OrderBoardProps) => {
                                 if (!order) return null;
 
                                 return (
-                                    <div className="bg-white rounded-lg shadow p-4 border border-gray-200 mb-3">
+                                    <div className="bg-white rounded-lg shadow-sm p-4 border border-gray-200 mb-3">
                                         <div className="flex justify-between items-start mb-2">
                                             <span className="font-bold text-gray-800">#{order.order_number}</span>
                                             <span className="text-sm text-gray-500">{formatDate(order.created_at)}</span>
@@ -442,11 +442,11 @@ const OrderBoard = ({ onOrderClick }: OrderBoardProps) => {
                 </DragOverlay>
             </DndContext>
             {rejectModal.isOpen && (
-                <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
                     <div className="bg-white rounded-lg p-6 w-full max-w-md">
                         <h3 className="text-lg font-bold mb-4">Rechazar Orden</h3>
                         <textarea
-                            className="w-full border rounded p-3 mb-4 min-h-[120px]"
+                            className="w-full border rounded-sm p-3 mb-4 min-h-[120px]"
                             placeholder="Motivo del rechazo..."
                             value={rejectModal.reason}
                             onChange={(e) => setRejectModal({ ...rejectModal, reason: e.target.value })}
@@ -454,13 +454,13 @@ const OrderBoard = ({ onOrderClick }: OrderBoardProps) => {
                         <div className="flex justify-end gap-3">
                             <button
                                 onClick={() => setRejectModal({ isOpen: false, orderId: '', reason: '' })}
-                                className="px-4 py-2 border border-gray-300 rounded"
+                                className="px-4 py-2 border border-gray-300 rounded-sm"
                             >
                                 Cancelar
                             </button>
                             <button
                                 onClick={confirmReject}
-                                className="px-4 py-2 bg-red-600 text-white rounded"
+                                className="px-4 py-2 bg-red-600 text-white rounded-sm"
                                 disabled={!rejectModal.reason.trim()}
                             >
                                 Confirmar Rechazo

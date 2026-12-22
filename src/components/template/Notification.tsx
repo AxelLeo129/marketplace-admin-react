@@ -200,7 +200,7 @@ const _Notification = ({ className }: { className?: string }) => {
                         notificationList.map((item, index) => (
                             <div
                                 key={item.id}
-                                className={`relative flex px-4 py-4 cursor-pointer hover:bg-gray-50 active:bg-gray-100 dark:hover:bg-black dark:hover:bg-opacity-20  ${
+                                className={`relative flex px-4 py-4 cursor-pointer hover:bg-gray-50 active:bg-gray-100 dark:hover:bg-black/20  ${
                                     !isLastChild(notificationList, index)
                                         ? 'border-b border-gray-200 dark:border-gray-600'
                                         : ''

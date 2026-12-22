@@ -107,7 +107,7 @@ const Day = forwardRef<HTMLButtonElement, DayProps>((props, ref) => {
                     !firstInRange &&
                     !lastInRange &&
                     !selected &&
-                    `bg-${themeColor}-${primaryColorLevel} bg-opacity-10`,
+                    `bg-${themeColor}-${primaryColorLevel}/10`,
                 !inRange && !firstInRange && !lastInRange && 'rounded-lg',
                 firstInRange &&
                     !disabled &&

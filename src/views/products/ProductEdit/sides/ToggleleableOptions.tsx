@@ -18,7 +18,7 @@ const ToggleableOptions = ({ index }: { index: number }) => {
                                     const isEditing = opt.isEditing;
 
                                     return (
-                                        <div key={optIndex} className="border p-3 rounded-lg shadow-sm bg-white hover:shadow-md transition-shadow">
+                                        <div key={optIndex} className="border p-3 rounded-lg shadow-xs bg-white hover:shadow-md transition-shadow">
                                             {isEditing ? (
                                                 <div className="space-y-3">
                                                     <FormItem label="Nombre de opción" className="mb-3">
@@ -99,7 +99,7 @@ const ToggleableOptions = ({ index }: { index: number }) => {
                                         price: 0, 
                                         isEditing: true 
                                     })}
-                                    className="shadow-sm"
+                                    className="shadow-xs"
                                 >
                                     Agregar nueva opción
                                 </Button>

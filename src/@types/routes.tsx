@@ -1,3 +1,4 @@
+import type { JSX } from 'react'
 import { LayoutType } from './theme'
 import type { LazyExoticComponent, ReactNode } from 'react'
 

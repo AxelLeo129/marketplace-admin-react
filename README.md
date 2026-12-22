@@ -2,11 +2,11 @@
 
 ## 📝 Descripción  
 Este es un proyecto desarrollado en **React** para YOIKOREAN.
-Utiliza **React 18**, **Vite**, **Redux Toolkit**, y otras tecnologías modernas.
+Utiliza **React 19**, **Vite 8**, **Tailwind CSS 4**, **TypeScript 7**, **Redux Toolkit 2**, y otras tecnologías modernas.
 
 ### 🔧 Requisitos previos
 Asegúrate de tener instalado:
-- Node.js (versión recomendada: la que aparece en el archivo .nvmrc o la 20 o superior)
+- Node.js 26 (ver `.nvmrc`)
 - npm o yarn
 
 ## 📂 Repositorio

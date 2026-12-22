@@ -45,11 +45,13 @@ function useAuth() {
             const resp = await apiSignIn(values);
             if (resp.data) {
                 const { access_token } = resp.data
-                const user: any = (await apiGetUserMyProfile({ access_token })).data;
-                if (user.needs_password_reset) {
+                // Contraseña temporal: el login devuelve un token que solo sirve para cambiarla,
+                // así que se revisa en la respuesta del login antes de pedir el perfil
+                if (resp.data.user?.needs_password_reset) {
                     navigate(appConfig.resetPasswordEntryPath, { state: { token: access_token } })
                     return
                 }
+                const user: any = (await apiGetUserMyProfile({ access_token })).data;
                 dispatch(signInSuccess(access_token))
                 if (user) {
                     const { _id } = user.result || {};

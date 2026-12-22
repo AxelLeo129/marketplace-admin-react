@@ -1,5 +1,5 @@
 .button {
-  @apply font-semibold focus:outline-none whitespace-nowrap;
+  @apply font-semibold focus:outline-hidden whitespace-nowrap;
 
   &.radius-round {
     @apply rounded-md;

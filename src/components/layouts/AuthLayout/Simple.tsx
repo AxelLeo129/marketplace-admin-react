@@ -23,7 +23,7 @@ const Simple = ({ children, content, ...rest }: SimpleProps) => {
                     <div className="text-center">
                         {content}
                         {children
-                            ? cloneElement(children as ReactElement, {
+                            ? cloneElement(children as ReactElement<{ contentClassName?: string }>, {
                                   contentClassName: 'text-center',
                                   ...rest,
                               })

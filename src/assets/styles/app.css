@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap");
-@import "./components/index.css";
-@import "./template/index.css";
-@import "./vendors/index.css";
 @import "./tailwind/index.css";
+/* En Tailwind 4 los estilos sin capa le ganan a las utilidades; se agrupan en
+   la capa components para que las clases utilitarias sigan pudiendo sobrescribirlos (igual que en v3). */
+@import "./components/index.css" layer(components);
+@import "./template/index.css" layer(components);

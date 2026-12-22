@@ -62,8 +62,8 @@ const Dropdown = forwardRef<HTMLDivElement, DropdownProps>((props, ref) => {
         ...rest
     } = props
 
-    const overlayTarget = useRef(null)
-    const triggerTarget = useRef(null)
+    const overlayTarget = useRef<HTMLElement>(null)
+    const triggerTarget = useRef<HTMLDivElement>(null)
     const menuControl = useDropdownMenuContext(overlayTarget)
     const open = menuControl.open
 

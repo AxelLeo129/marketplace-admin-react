@@ -1,12 +1,8 @@
 /* eslint-disable no-undef */
 /** @type {import('tailwindcss').Config} */
-const safeListFile = 'safelist.txt'
-
-// colors.indigo
-const SAFELIST_COLORS = 'colors'
-
+// safelist.txt es una lista fija de clases dinámicas (colores de tema, h-*, w-*).
+// El generador de la plantilla Elstar no es compatible con Tailwind 4.
 module.exports = {
-	mode: 'jit',
 	content:  [
 		"./index.html",
     	"./src/**/*.{js,ts,jsx,tsx}", 
@@ -76,31 +72,6 @@ module.exports = {
 			},
 		},
 	plugins: [
-		// eslint-disable-next-line @typescript-eslint/no-var-requires
-		require('./twSafelistGenerator')({
-            path: safeListFile,
-            patterns: [
-                `text-{${SAFELIST_COLORS}}`,
-				`bg-{${SAFELIST_COLORS}}`,
-				`dark:bg-{${SAFELIST_COLORS}}`,
-				`dark:hover:bg-{${SAFELIST_COLORS}}`,
-				`dark:active:bg-{${SAFELIST_COLORS}}`,
-				`hover:text-{${SAFELIST_COLORS}}`,
-				`hover:bg-{${SAFELIST_COLORS}}`,
-				`active:bg-{${SAFELIST_COLORS}}`,
-				`ring-{${SAFELIST_COLORS}}`,
-				`hover:ring-{${SAFELIST_COLORS}}`,
-				`focus:ring-{${SAFELIST_COLORS}}`,
-				`focus-within:ring-{${SAFELIST_COLORS}}`,
-				`border-{${SAFELIST_COLORS}}`,
-				`focus:border-{${SAFELIST_COLORS}}`,
-				`focus-within:border-{${SAFELIST_COLORS}}`,
-				`dark:text-{${SAFELIST_COLORS}}`,
-				`dark:hover:text-{${SAFELIST_COLORS}}`,
-				`h-{height}`,
-				`w-{width}`,
-            ],
-        }),
         require('@tailwindcss/typography'),
 	],
 };

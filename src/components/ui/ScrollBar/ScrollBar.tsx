@@ -1,31 +1,32 @@
 import { forwardRef } from 'react'
-import { Scrollbars } from 'react-custom-scrollbars-2'
-import type { ScrollbarProps as ReactCustomScrollbarProps } from 'react-custom-scrollbars-2'
+import classNames from 'classnames'
+import type { HTMLAttributes } from 'react'
 import type { TypeAttributes } from '../@types/common'
 
-export interface ScrollbarProps extends ReactCustomScrollbarProps {
+/**
+ * Contenedor con scroll nativo del navegador.
+ * Reemplaza a react-custom-scrollbars-2 (sin mantenimiento e incompatible con React 19).
+ */
+export interface ScrollbarProps extends HTMLAttributes<HTMLDivElement> {
+    /** Dirección del contenido (ltr o rtl) */
     direction?: TypeAttributes.Direction
+    /** Oculta la barra hasta que el cursor pasa por encima */
+    autoHide?: boolean
 }
 
-export type ScrollbarRef = Scrollbars
+export type ScrollbarRef = HTMLDivElement
 
 const ScrollBar = forwardRef<ScrollbarRef, ScrollbarProps>((props, ref) => {
-    const { direction = 'ltr', ...rest } = props
+    const { direction = 'ltr', autoHide = false, className, ...rest } = props
 
     return (
-        <Scrollbars
+        <div
             ref={ref}
-            renderView={(props) => (
-                <div
-                    {...props}
-                    style={{
-                        ...props.style,
-                        ...(direction === 'rtl' && {
-                            marginLeft: props.style.marginRight,
-                            marginRight: 0,
-                        }),
-                    }}
-                />
+            dir={direction}
+            className={classNames(
+                'scrollbar h-full w-full overflow-auto',
+                autoHide && 'scrollbar-auto-hide',
+                className
             )}
             {...rest}
         />

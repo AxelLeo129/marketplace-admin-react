@@ -2,8 +2,6 @@ import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { SLICE_BASE_NAME } from './constants'
 import get from 'lodash/get'
 import { apiSubscribeToken /*, apiUnsubscribeToken*/ } from '@/services/FirebaseService'
-import { stat } from 'fs'
-import { has } from 'lodash'
 
 export type UserState = {
     first_name?: string

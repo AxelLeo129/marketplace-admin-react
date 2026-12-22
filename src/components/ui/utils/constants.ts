@@ -74,3 +74,13 @@ export const DROPDOWN_ITEM_TYPE: Record<
 }
 
 export const DAY_DURATION = 86400000
+
+/** Breakpoints en px; deben coincidir con `screens` del tema de Tailwind */
+export const BREAKPOINTS = {
+    '2xl': 1536,
+    xl: 1280,
+    lg: 1024,
+    md: 768,
+    sm: 640,
+    xs: 576,
+}

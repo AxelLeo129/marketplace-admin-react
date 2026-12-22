@@ -5,7 +5,7 @@ type Props = {
 
 const OrderCard = ({ order, onReject }: Props) => {
     return (
-        <div className="bg-white shadow rounded p-4 border border-gray-200">
+        <div className="bg-white shadow-sm rounded-sm p-4 border border-gray-200">
             <div className="font-semibold text-lg mb-2">${order.amount}</div>
             <div className="text-sm text-gray-700 mb-1">
                 Productos: {order.products.join(', ')}
