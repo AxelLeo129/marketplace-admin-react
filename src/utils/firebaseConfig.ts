@@ -1,11 +1,13 @@
-import { messaging } from '@/firebase';
+import { firebaseConfig, messaging, vapidKey } from '@/firebase';
 import { getToken } from 'firebase/messaging';
 
-const VAPID_KEY = 'BKxbpIsohoDF1aZycy-Yh8A4PwalL-04_XQ43iTuCfqaf6s7sD6FAxXT3y_IUvaXvXtdpb99_AvPmnA3WUlWUwk';
 
 let notificationListener: any = null;
 
 export const setupFirebaseNotifications = async (onNotificationReceived?: any) => {
+
+  // Sin configuración de Firebase no hay notificaciones push (el login sigue normal)
+  if (!messaging || !vapidKey) return;
 
   try {
     if (notificationListener) {
@@ -13,13 +15,15 @@ export const setupFirebaseNotifications = async (onNotificationReceived?: any) =
       notificationListener = null;
     }
 
-    const registration = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
+    // El service worker no puede leer import.meta.env: la configuración se le pasa por la URL
+    const swUrl = `/firebase-messaging-sw.js?${new URLSearchParams(firebaseConfig).toString()}`;
+    const registration = await navigator.serviceWorker.register(swUrl);
 
     const permission = await Notification.requestPermission();
     if (permission !== 'granted') return;
 
     const token = await getToken(messaging, {
-      vapidKey: VAPID_KEY,
+      vapidKey,
       serviceWorkerRegistration: registration
     });
 

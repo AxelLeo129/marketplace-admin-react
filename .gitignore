@@ -52,3 +52,7 @@ Thumbs.db
 *.flv
 *.mov
 *.wmv
+
+# Configuración local de cada desarrollador
+.env.local
+.env.*.local

@@ -15,7 +15,8 @@ import {
     PURGE,
     REGISTER,
 } from 'redux-persist'
-import storage from 'redux-persist/lib/storage'
+// Versión ES: con Vite 8 la versión CommonJS (lib/) llega como { default } y falla storage.getItem
+import storage from 'redux-persist/es/storage'
 import { PERSIST_STORE_NAME } from '@/constants/app.constant'
 import rootReducer, { RootState, AsyncReducers } from './rootReducer'
 import RtkQueryService from '@/services/RtkQueryService'

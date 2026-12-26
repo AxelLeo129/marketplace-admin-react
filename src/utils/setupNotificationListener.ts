@@ -7,7 +7,7 @@ import { createElement } from 'react';
 let isListenerActive = false;
 
 export const setupNotificationListener = () => {
-  if (isListenerActive) return () => { };
+  if (isListenerActive || !messaging) return () => { };
 
   isListenerActive = true;
   const unsubscribe = onMessage(messaging, (payload) => {

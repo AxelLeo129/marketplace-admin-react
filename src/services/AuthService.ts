@@ -5,11 +5,11 @@ import type {
     ForgotPassword,
     ResetPassword,
     SignUpResponse,
-    SignInResponseYoiKorean,
+    ApiSignInResponse,
 } from '@/@types/auth'
 
 export async function apiSignIn(data: SignInCredential) {
-    return ApiService.fetchData<SignInResponseYoiKorean>({
+    return ApiService.fetchData<ApiSignInResponse>({
         url: '/auth/login',
         method: 'post',
         data,

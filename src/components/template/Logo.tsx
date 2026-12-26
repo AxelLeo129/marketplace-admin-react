@@ -33,7 +33,7 @@ const Logo = (props: LogoProps) => {
         >
             <img
                 className={imgClass}
-                src={`${LOGO_SRC_PATH}yoi-logo-${mode}-${type}.png`}
+                src={`${LOGO_SRC_PATH}sit-logo-${mode}-${type}.png`}
                 alt={`${APP_NAME} logo`}
             />
         </div>

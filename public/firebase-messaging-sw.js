@@ -1,14 +1,16 @@
 importScripts('https://www.gstatic.com/firebasejs/13.5.1/firebase-app-compat.js');
 importScripts('https://www.gstatic.com/firebasejs/13.5.1/firebase-messaging-compat.js');
 
+// La configuración llega como parámetros en la URL del service worker
+// (ver src/utils/firebaseConfig.ts), así sale del .env y no queda fija aquí.
+const params = new URLSearchParams(self.location.search);
 firebase.initializeApp({
-  apiKey: "AIzaSyCRG_QqW0QMcoFV1arWEnr0mJVbboV6FTg",
-  authDomain: "yoi-korean.firebaseapp.com",
-  projectId: "yoi-korean",
-  storageBucket: "yoi-korean.firebasestorage.app",
-  messagingSenderId: "271096107782",
-  appId: "1:271096107782:web:83e7cb310021841c4f0487",
-  measurementId: "G-ZBN605NGKP"
+  apiKey: params.get('apiKey'),
+  authDomain: params.get('authDomain'),
+  projectId: params.get('projectId'),
+  storageBucket: params.get('storageBucket'),
+  messagingSenderId: params.get('messagingSenderId'),
+  appId: params.get('appId'),
 });
 
 const messaging = firebase.messaging();

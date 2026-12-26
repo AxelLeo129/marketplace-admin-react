@@ -9,7 +9,7 @@ const unauthorizedCode = [401]
 
 const BaseService = axios.create({
     timeout: 60000,
-    baseURL: appConfig.yoiKoreanAPI,
+    baseURL: appConfig.apiUrl,
 })
 
 BaseService.interceptors.request.use(

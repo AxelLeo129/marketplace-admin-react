@@ -1,6 +1,6 @@
 export type AppConfig = {
-    yoiKoreanPrefix: string
-    yoiKoreanAPI: string
+    apiPrefix: string
+    apiUrl: string
     authenticatedEntryPath: string
     unAuthenticatedEntryPath: string
     resetPasswordEntryPath: string
@@ -9,8 +9,10 @@ export type AppConfig = {
 }
 
 const appConfig: AppConfig = {
-    yoiKoreanPrefix: import.meta.env.VITE_API_URL,
-    yoiKoreanAPI: `${import.meta.env.VITE_API_URL}/api`,
+    apiPrefix: import.meta.env.VITE_API_URL,
+    // Prefijo de las rutas de la API. En el servidor nginx recibe /api y lo quita;
+    // en local (Flask directo) se deja VITE_API_PATH vacío en .env.local
+    apiUrl: `${import.meta.env.VITE_API_URL}${import.meta.env.VITE_API_PATH ?? '/api'}`,
     authenticatedEntryPath: '/home',
     unAuthenticatedEntryPath: '/sign-in',
     resetPasswordEntryPath: '/reset-password',

@@ -66,7 +66,9 @@ function useAuth() {
                         )
                     )
                     const token: any = await setupFirebaseNotifications();
-                    dispatch(subscribeToken({ token, user_id: _id }));
+                    if (token) {
+                        dispatch(subscribeToken({ token, user_id: _id }));
+                    }
                 }
                 const redirectUrl = query.get(REDIRECT_URL_KEY)
                 navigate(

@@ -14,7 +14,7 @@ export type SignInResponse = {
     }
 }
 
-export type SignInResponseYoiKorean = {
+export type ApiSignInResponse = {
     access_token: string
     expires?: number
     user?: { needs_password_reset?: boolean }
