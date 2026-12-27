@@ -12,6 +12,8 @@ export interface Meta {
     permissions?: string[]
     pageName?: string
     requiredPermission?: string
+    /** Cualquier usuario con sesión puede entrar (no se busca la página en su rol) */
+    allUsers?: boolean
 }
 
 export type Route = {

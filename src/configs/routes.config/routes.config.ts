@@ -20,6 +20,8 @@ export const protectedRoutes = [
         path: '/home',
         component: lazy(() => import('@/views/Home')),
         authority: [DEV_ADMIN, CUSTOMER, STORES_ADMIN],
+        // Es la entrada después del login: todos los roles llegan aquí
+        meta: { allUsers: true },
     },
     ...userRoutes,
     ...rolRoutes,

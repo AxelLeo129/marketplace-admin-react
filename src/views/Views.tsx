@@ -30,28 +30,34 @@ const AllRoutes = (props: AllRoutesProps) => {
                     path="/"
                     element={<Navigate replace to={authenticatedEntryPath} />}
                 />
-                {protectedRoutes.map((route, index) => (
-                    <Route
-                        key={route.key + index}
-                        path={route.path}
-                        element={
-                            <AuthorityGuard
-                                requiredPage={route.meta?.pageName || route.key}
-                                requiredPermission={route.meta?.requiredPermission || 'read'}
-                            // permissions={route.meta?.permissions || []}
-                            // requiredPermission={route.meta?.permissions?.[0] || 'read'}
-                            >
-                                <PageContainer {...props} {...route.meta}>
-                                    <AppRoute
-                                        routeKey={route.key}
-                                        component={route.component}
-                                        {...route.meta}
-                                    />
-                                </PageContainer>
-                            </AuthorityGuard>
-                        }
-                    />
-                ))}
+                {protectedRoutes.map((route, index) => {
+                    const page = (
+                        <PageContainer {...props} {...route.meta}>
+                            <AppRoute
+                                routeKey={route.key}
+                                component={route.component}
+                                {...route.meta}
+                            />
+                        </PageContainer>
+                    )
+                    return (
+                        <Route
+                            key={route.key + index}
+                            path={route.path}
+                            element={
+                                // allUsers: la ruta no depende de los permisos del rol (ej. /home)
+                                route.meta?.allUsers ? page : (
+                                    <AuthorityGuard
+                                        requiredPage={route.meta?.pageName || route.key}
+                                        requiredPermission={route.meta?.requiredPermission || 'read'}
+                                    >
+                                        {page}
+                                    </AuthorityGuard>
+                                )
+                            }
+                        />
+                    )
+                })}
                 <Route path="*" element={<Navigate replace to="/" />} />
             </Route>
             <Route path="/" element={<PublicRoute />}>
