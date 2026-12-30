@@ -1,4 +1,5 @@
 import classNames from 'classnames'
+import { Link } from 'react-router-dom'
 import { APP_NAME } from '@/constants/app.constant'
 import type { CommonProps } from '@/@types/common'
 
@@ -8,6 +9,8 @@ interface LogoProps extends CommonProps {
     imgClass?: string
     logoWidth?: number | string
     logoHeight?: number | string
+    /** Si se indica, el logo es un enlace a esta ruta */
+    to?: string
 }
 
 const LOGO_SRC_PATH = '/img/logo/'
@@ -21,7 +24,16 @@ const Logo = (props: LogoProps) => {
         style,
         logoWidth = 'auto',
         logoHeight = 'auto',
+        to,
     } = props
+
+    const img = (
+        <img
+            className={imgClass}
+            src={`${LOGO_SRC_PATH}sit-logo-${mode}-${type}.png`}
+            alt={`${APP_NAME} logo`}
+        />
+    )
 
     return (
         <div
@@ -31,11 +43,7 @@ const Logo = (props: LogoProps) => {
                 ...{ width: logoWidth, height: logoHeight },
             }}
         >
-            <img
-                className={imgClass}
-                src={`${LOGO_SRC_PATH}sit-logo-${mode}-${type}.png`}
-                alt={`${APP_NAME} logo`}
-            />
+            {to ? <Link to={to}>{img}</Link> : img}
         </div>
     )
 }

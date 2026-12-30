@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import Logo from '@/components/template/Logo'
+import appConfig from '@/configs/app.config'
 import Menu from '@/components/ui/Menu'
 import ScrollBar from '@/components/ui/ScrollBar'
 import {
@@ -101,6 +102,7 @@ const StackedSideNavMini = (props: StackedSideNavMiniProps) => {
                 mode={logoMode()}
                 type="streamline"
                 className={SIDE_NAV_CONTENT_GUTTER}
+                to={appConfig.authenticatedEntryPath}
             />
             <ScrollBar autoHide direction={direction}>
                 <Menu

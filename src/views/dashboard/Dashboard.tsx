@@ -43,7 +43,7 @@ const Dashboard = () => {
     return (
         <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
-                <h3>Hola{first_name ? `, ${first_name}` : ''} 👋</h3>
+                <h3>Hola{first_name ? `, ${first_name}` : ''}</h3>
                 {storeOptions.length > 0 && (
                     <Select<StoreOption>
                         className="min-w-60"

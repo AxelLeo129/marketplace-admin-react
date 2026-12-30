@@ -60,7 +60,7 @@ const OperationSummary = ({ summary }: OperationSummaryProps) => {
                     headerExtra={<Link to="/orders" className="text-primary text-sm">Ver órdenes</Link>}
                 >
                     {pending_orders.length === 0 ? (
-                        <p className="text-gray-500">No hay pedidos esperando. 🎉</p>
+                        <p className="text-gray-500">No hay pedidos esperando.</p>
                     ) : (
                         <ul className="divide-y divide-gray-200 dark:divide-gray-600">
                             {pending_orders.map((order) => (

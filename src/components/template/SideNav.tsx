@@ -11,6 +11,7 @@ import {
     LOGO_Y_GUTTER,
 } from '@/constants/theme.constant'
 import Logo from '@/components/template/Logo'
+import appConfig from '@/configs/app.config'
 import navigationConfig from '@/configs/navigation.config'
 import VerticalMenuContent from '@/components/template/VerticalMenuContent'
 import useResponsive from '@/utils/hooks/useResponsive'
@@ -103,6 +104,7 @@ const SideNav = () => {
                                     : `${LOGO_X_GUTTER} ${LOGO_Y_GUTTER}`
                             }
                             logoWidth={sideNavCollapse ? 80 : 150}
+                            to={appConfig.authenticatedEntryPath}
                         />
                     </div>
                     {sideNavCollapse ? (

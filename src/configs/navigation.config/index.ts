@@ -1,19 +1,15 @@
-import {
-    NAV_ITEM_TYPE_TITLE,
-    NAV_ITEM_TYPE_ITEM,
-} from '@/constants/navigation.constant'
+import { NAV_ITEM_TYPE_ITEM } from '@/constants/navigation.constant'
 import type { NavigationTree } from '@/@types/navigation'
-import { CUSTOMER, DEV_ADMIN, STORES_ADMIN } from '@/constants/roles.constant'
 
 const navigationConfig: NavigationTree[] = [
     {
         key: 'home',
         path: '/home',
-        title: 'Home',
+        title: 'Inicio',
         translateKey: 'nav.home',
         icon: 'home',
-        type: NAV_ITEM_TYPE_TITLE,
-        authority: [DEV_ADMIN, CUSTOMER, STORES_ADMIN],
+        type: NAV_ITEM_TYPE_ITEM,
+        authority: [], // visible para todos los roles
         subMenu: [],
     },
     {
