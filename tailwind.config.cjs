@@ -55,23 +55,6 @@ module.exports = {
 				xl: '1280px',
 				'2xl': '1536px',
 			},
-			extend: {
-				typography: (theme) => ({
-					DEFAULT: {
-						css: {
-							color: theme('colors.gray.500'),
-							maxWidth: '65ch',
-						},
-					},
-					invert: {
-						css: {
-							color: theme('colors.gray.400'),
-						},
-					},
-				}),
-			},
 		},
-	plugins: [
-        require('@tailwindcss/typography'),
-	],
+	plugins: [],
 };
